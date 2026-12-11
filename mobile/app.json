@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "RoadMind",
+    "slug": "roadmind-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "plugins": [
+      ["expo-location", { "locationAlwaysAndWhenInUsePermission": "Capture GPS coordinates for road damage reports." }],
+      ["expo-image-picker", { "cameraPermission": "Capture road hazard photographs." }]
+    ]
+  }
+}

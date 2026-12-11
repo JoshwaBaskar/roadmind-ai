@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: roadmind
+      POSTGRES_USER: roadmind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-roadmind_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  ai-engine:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.ai
+    ports:
+      - "8001:8001"
+
+  backend:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://roadmind:${POSTGRES_PASSWORD:-roadmind_dev}@postgres:5432/roadmind
+      AI_ENGINE_URL: http://ai-engine:8001
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-in-production}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - ai-engine
+
+  web:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile.web
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

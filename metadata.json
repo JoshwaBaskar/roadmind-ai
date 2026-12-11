@@ -1,0 +1,6 @@
+{
+  "name": "RoadMind",
+  "description": "Self-learning AI-powered road damage intelligence platform for citizen reporting, automated detection, inspector verification, and municipal repair tracking.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
