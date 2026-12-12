@@ -321,8 +321,14 @@ function seedInitialData(db: Database.Database): void {
      VALUES (?, ?, ?, ?, ?, ?, 1)`
   );
 
-  const defaultPassHash = hashPassword('RoadMind2026!');
+  if (process.env.NODE_ENV === 'production') {
+  console.log('Production mode: skipping demo user and sample data seeding.');
+  return;
+}
 
+const defaultPassHash = hashPassword('RoadMind2026!');
+
+  
   const adminId = Number(
     insertUser.run(
       'admin@roadmind.gov',
