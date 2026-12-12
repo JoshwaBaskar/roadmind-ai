@@ -2,7 +2,7 @@ import 'dotenv/config';
 import { createServer as createViteServer } from 'vite';
 import { attachFrontendMiddleware, createApiApp } from './server/app.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
   const app = createApiApp();
