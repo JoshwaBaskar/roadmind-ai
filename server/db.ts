@@ -27,6 +27,7 @@ export function getDb(customPath?: string): Database.Database {
 
   initSchema(db);
   seedInitialData(db);
+  bootstrapAdmin(db);
 
   if (!customPath) {
     dbInstance = db;
