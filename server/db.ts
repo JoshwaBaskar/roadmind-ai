@@ -898,3 +898,58 @@ const defaultPassHash = hashPassword('RoadMind2026!');
     0
   );
 }
+
+function bootstrapAdmin(db: Database.Database): void {
+  if (process.env.NODE_ENV !== 'production') {
+    return;
+  }
+
+  const email = process.env.ROADMIND_ADMIN_EMAIL?.trim().toLowerCase();
+  const name = process.env.ROADMIND_ADMIN_NAME?.trim();
+  const password = process.env.ROADMIND_ADMIN_PASSWORD;
+
+  // Skip bootstrap when no admin credentials are configured.
+  if (!email && !name && !password) {
+    console.log('Admin bootstrap skipped: no admin credentials configured.');
+    return;
+  }
+
+  // Require all three environment variables.
+  if (!email || !name || !password) {
+    throw new Error('Admin bootstrap failed: all three admin environment variables are required.');
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error('Admin bootstrap failed: invalid administrator email.');
+  }
+
+  if (name.length < 2 || password.length < 12) {
+    throw new Error('Admin bootstrap failed: name must have at least 2 characters and password at least 12 characters.');
+  }
+
+  const existing = db
+    .prepare('SELECT id, role FROM users WHERE email = ?')
+    .get(email) as { id: number; role: string } | undefined;
+
+  if (existing) {
+    if (existing.role !== 'ADMIN') {
+      throw new Error(
+        'Admin bootstrap failed: configured email already belongs to a non-admin account.'
+      );
+    }
+
+    console.log('Administrator account already exists.');
+    return;
+  }
+
+  const passwordHash = hashPassword(password);
+
+  db.prepare(
+    `INSERT INTO users
+      (email, name, password_hash, role, phone, department, is_active)
+     VALUES (?, ?, ?, 'ADMIN', '', 'Platform Administration', 1)`
+  ).run(email, name, passwordHash);
+
+  console.log('Initial administrator account created successfully.');
+}
+
