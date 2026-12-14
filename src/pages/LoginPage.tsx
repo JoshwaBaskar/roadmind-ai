@@ -37,12 +37,6 @@ export function LoginPage() {
     }
   };
 
-  const fillDemo = (demoEmail: string) => {
-    setEmail(demoEmail);
-    setPassword('RoadMind2026!');
-    setError(null);
-  };
-
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-center py-12 px-4 sm:px-6">
       <div className="max-w-md w-full mx-auto space-y-6">
