@@ -1,14 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, KeyRound } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { extractErrorMessage } from '../services/api';
-
-const DEMO_ACCOUNTS = [
-  { role: 'Citizen', email: 'citizen@roadmind.gov', desc: 'Submit reports, capture GPS, track repairs' },
-  { role: 'Inspector', email: 'inspector@roadmind.gov', desc: 'Verify AI detections, submit feedback, check duplicates' },
-  { role: 'Admin', email: 'admin@roadmind.gov', desc: 'Assign crews, govern AI models, manage users & settings' },
-];
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -104,29 +98,6 @@ export function LoginPage() {
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
-              <KeyRound className="w-3.5 h-3.5" />
-              <span>Demo Role Accounts (Password: RoadMind2026!)</span>
-            </div>
-            <div className="grid gap-2">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  onClick={() => fillDemo(acc.email)}
-                  className="w-full text-left px-3 py-2 rounded-md border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-900 dark:text-slate-100">
-                    <span>{acc.role}</span>
-                    <span className="font-mono text-[11px] text-blue-700 dark:text-blue-400">{acc.email}</span>
-                  </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{acc.desc}</p>
-                </button>
-              ))}
-            </div>
-          </div>
 
           <p className="text-center text-xs text-slate-600 dark:text-slate-400">
             New resident?{' '}
